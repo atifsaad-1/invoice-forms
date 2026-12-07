@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>نماذج الشراء والاستلام</title>
+<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700&family=Noto+Naskh+Arabic:wght@400;600&family=Source+Sans+3:wght@400;700&family=Tinos&display=swap">
+<style>
+/* Layout: one working column (invoice → review → the official forms filled on their original PDFs, A4 landscape) */
+:root{
+  --bg:#F3F5F7; --surface:#FFFFFF; --surface-2:#EBEFF3; --fg:#17212B; --muted:#5B6773;
+  --line:#D5DCE3; --accent:#2F6B45; --accent-fg:#FFFFFF; --accent-soft:#E2EFE6;
+  --ok:#1E7A4C; --warn:#9A5B00; --warn-soft:#FFF3DF; --bad:#B3261E; --bad-soft:#FCE8E6;
+  --f-body:"IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --f-display:"Noto Kufi Arabic", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161B; --surface:#192129; --surface-2:#212B35; --fg:#E4E9EE; --muted:#9AA6B2;
+  --line:#2E3A46; --accent:#83C79B; --accent-fg:#0D1F14; --accent-soft:#1E3326;
+  --ok:#5FC795; --warn:#E8B062; --warn-soft:#3A2D17; --bad:#F2918A; --bad-soft:#3B1F1D; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161B; --surface:#192129; --surface-2:#212B35; --fg:#E4E9EE; --muted:#9AA6B2;
+  --line:#2E3A46; --accent:#83C79B; --accent-fg:#0D1F14; --accent-soft:#1E3326;
+  --ok:#5FC795; --warn:#E8B062; --warn-soft:#3A2D17; --bad:#F2918A; --bad-soft:#3B1F1D; color-scheme:dark}
+
+html{direction:rtl}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:20px 48px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1{font-family:var(--f-display);font-size:1.6rem;margin:0;line-height:1.3;text-wrap:balance}
+.sub{color:var(--muted);margin:2px 0 0;max-width:66ch}
+h2{font-family:var(--f-display);font-size:1.05rem;margin:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.step{display:inline-flex;align-items:center;gap:8px}
+.step b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:.85rem}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:8px 14px;font-weight:500}
+button:hover{background:var(--surface-2)}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+button.primary:hover{filter:brightness(1.08);background:var(--accent)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,input:focus-visible,.drop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:22px;text-align:center;color:var(--muted);cursor:pointer;background:var(--bg)}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop strong{color:var(--fg)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumbs img{height:86px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.status{font-size:.92rem;padding:10px 12px;border-radius:8px;background:var(--surface-2)}
+.status.warn{background:var(--warn-soft);color:var(--warn)}
+.status.bad{background:var(--bad-soft);color:var(--bad)}
+.status.ok{color:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 14px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted);min-width:0}
+label.c{display:inline-flex;gap:6px;align-items:center;font-size:.9rem}
+input{font:inherit;font-size:.95rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;min-width:0}
+input[type=checkbox]{width:auto}
+.tbl-wrap{overflow-x:auto;min-width:0}
+table.items{border-collapse:collapse;width:100%;min-width:860px;font-variant-numeric:tabular-nums}
+table.items th{font-size:.8rem;color:var(--muted);font-weight:500;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+table.items td{padding:4px;border-bottom:1px solid var(--line);vertical-align:top}
+table.items td.num{width:92px}
+table.items td.idx{width:28px;color:var(--muted);text-align:center;padding-top:10px}
+table.items td.del{width:34px}
+.del button{padding:4px 8px;color:var(--bad)}
+.totals{display:flex;flex-wrap:wrap;gap:8px 24px;font-variant-numeric:tabular-nums}
+.totals div{display:flex;gap:8px}
+.totals span{color:var(--muted)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button[aria-selected="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+details.settings summary{cursor:pointer;font-weight:600}
+details.settings[open] summary{margin-bottom:12px}
+.badge{font-size:.78rem;padding:2px 8px;border-radius:999px;background:var(--warn-soft);color:var(--warn)}
+.hint{font-size:.85rem;color:var(--muted);margin:0}
+.preview{display:flex;flex-direction:column;gap:16px;min-width:0}
+.preview canvas{width:100%;height:auto;max-width:100%;border:1px solid var(--line);background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (max-width:560px){h1{font-size:1.3rem}.panel{padding:14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <details class="panel" id="formsPanel">
+    <summary><b>النموذجان الأصليان</b></summary>
+    <p class="hint">هذا الموقع لا ينشر النموذجين. اختر ملفيهما من جهازك مرة واحدة، فيُحفظان في هذا المتصفح وحده ولا يُرسلان إلى أي خادم.</p>
+    <input id="formsFile" type="file" accept="application/pdf" multiple>
+    <div id="formsStatus" class="status" hidden></div>
+  </details>
+
+  <header>
+    <h1>نماذج الشراء والاستلام</h1>
+    <p class="sub">ارفع فاتورة المورد، فيقرأها Claude ويعبّئ نموذج «طلب شراء» ونموذج «محضر استلام» الأصليين نفسيهما، بمقاس A4 أفقي جاهز للطباعة.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="s1">
+    <div class="panel-head">
+      <h2 id="s1" class="step"><b>1</b> الفاتورة</h2>
+      <span id="aiState" class="hint"></span>
+    </div>
+    <div id="drop" class="drop" tabindex="0" role="button" aria-label="اختر ملف الفاتورة">
+      <strong>اسحب الفاتورة هنا أو اضغط للاختيار</strong><br>
+      صورة (JPG أو PNG) أو ملف PDF. لفاتورة من عدة صفحات اختر الصفحات كلها معاً.
+    </div>
+    <input id="file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" multiple hidden>
+    <div id="thumbs" class="thumbs"></div>
+    <div class="row">
+      <button id="readBtn" class="primary" disabled>اقرأ الفاتورة</button>
+      <button id="stopBtn" hidden>إيقاف</button>
+      <button id="clearBtn">بيانات جديدة فارغة</button>
+    </div>
+    <div id="readStatus" class="status" hidden></div>
+    <details class="settings" id="keyBox">
+      <summary>القراءة الآلية (مفتاح API)</summary>
+      <p class="hint">القراءة الآلية تستدعي Claude من جهازك مباشرة، فتحتاج مفتاحاً من console.anthropic.com وتحتاج اتصالاً بالإنترنت. المفتاح يُحفظ في هذا المتصفح على جهازك فقط ولا يُرسل إلى أي جهة أخرى. تعبئة النماذج وطباعتها تعمل بدون مفتاح وبدون إنترنت.</p>
+      <div class="grid">
+        <label class="f">المفتاح<input id="k_key" type="password" placeholder="sk-ant-..." autocomplete="off" spellcheck="false"></label>
+        <label class="f">النموذج<input id="k_model" placeholder="claude-sonnet-5-5" spellcheck="false"></label>
+      </div>
+    </details>
+  </section>
+
+  <section class="panel" aria-labelledby="s2">
+    <div class="panel-head">
+      <h2 id="s2" class="step"><b>2</b> راجع البيانات قبل الطباعة</h2>
+      <span id="exampleBadge" class="badge">مثال: فاتورة Gulf Gate رقم INV-00015</span>
+    </div>
+    <div class="grid">
+      <label class="f">الجهة الطالبة<input id="s_reqEntity" placeholder="تُحفظ وتُستخدم في كل مرة"></label>
+      <label class="f">اسم المورد بالعربي (محضر الاستلام)<input id="m_supplierAr"></label>
+      <label class="f">رقم الفاتورة (للمرجع فقط)<input id="m_invoiceNo"></label>
+      <label class="f">تاريخ الفاتورة<input id="m_invoiceDate" type="date"></label>
+      <label class="f">تاريخ النموذجين<input id="m_formDate" type="date"></label>
+      <label class="f">رقم الطلب<input id="m_reqNo"></label>
+      <label class="f">خصماً على<input id="m_deduct"></label>
+      <label class="f">رقم المستند (المحضر)<input id="m_docNo"></label>
+      <label class="f">رقم MSD (المحضر)<input id="m_msdNo"></label>
+    </div>
+    <div class="tbl-wrap">
+      <table class="items">
+        <thead><tr><th>م</th><th>رقم الصنف</th><th>اسم الصنف ومواصفاته</th><th>الوحدة</th><th>الكمية</th><th>سعر الوحدة قبل الضريبة</th><th>الضريبة</th><th>الإجمالي شامل الضريبة</th><th></th></tr></thead>
+        <tbody id="itemsBody"></tbody>
+      </table>
+    </div>
+    <div class="row"><button id="addRow">إضافة صنف</button>
+      <label class="c"><input type="checkbox" id="o_stock"> اكتب رقم الصنف في النموذجين</label>
+      <label class="c"><input type="checkbox" id="o_unit"> اكتب الوحدة في النموذجين</label>
+    </div>
+    <div id="totals" class="totals"></div>
+    <div id="check" class="status" hidden></div>
+
+    <details class="settings">
+      <summary>بقية البيانات الثابتة (تُحفظ في متصفحك)</summary>
+      <div class="grid">
+        <label class="f">مكان التوريد (طلب الشراء)<input id="s_supplyPlace"></label>
+        <label class="f">الجهة (محضر الاستلام)<input id="s_rcEntity"></label>
+        <label class="f">مدير إدارة (أعلى خانة الارتباط)<input id="s_mgr1"></label>
+        <label class="f">مدير إدارة (أسفل خانة الارتباط)<input id="s_mgr2"></label>
+        <label class="f">كلمة قبل مبلغ الضريبة في الملاحظات<input id="s_vatWord"></label>
+      </div>
+    </details>
+  </section>
+
+  <section class="panel" aria-labelledby="s3">
+    <div class="panel-head">
+      <h2 id="s3" class="step"><b>3</b> المعاينة والتنزيل</h2>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tabPR" aria-selected="true">طلب شراء</button>
+        <button role="tab" id="tabRC" aria-selected="false">محضر استلام</button>
+      </div>
+    </div>
+    <div class="row">
+      <button id="dlPR" class="primary">تنزيل طلب الشراء PDF</button>
+      <button id="dlRC" class="primary">تنزيل محضر الاستلام PDF</button>
+      <button id="dlBoth">تنزيل الاثنين في ملف واحد</button>
+    </div>
+    <div id="dlStatus" class="status" hidden></div>
+    <p class="hint">النموذج الأصلي نفسه مصغّر إلى A4 أفقي بالضبط (297 × 210 مم). اطبع بخيار «الحجم الفعلي» أو 100%. كل نموذج يتسع لثمانية أصناف، والفاتورة الأطول تُقسم على أكثر من نموذج.</p>
+    <div id="preview" class="preview"><p class="hint">جارٍ تجهيز المعاينة...</p></div>
+  </section>
+</div>
+
+<script src="assets/pdf-lib.min.js"></script>
+<script src="assets/pdf.min.js"></script>
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const b64bytes = b64 => { const s = atob(b64), u = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+const WORKER = "assets/pdf.worker.min.js";
+
+function h(tag, attrs, ...kids){
+  const el = document.createElement(tag);
+  if (attrs) for (const k in attrs){ const v = attrs[k]; if (v == null || v === false) continue;
+    if (k === "class") el.className = v; else if (k.startsWith("on")) el.addEventListener(k.slice(2), v); else el.setAttribute(k, v); }
+  for (const c of kids.flat()){ if (c == null || c === false) continue; el.append(c instanceof Node ? c : document.createTextNode(String(c))); }
+  return el;
+}
+const num = v => { const n = parseFloat(String(v ?? "").replace(/,/g, "")); return isFinite(n) ? n : 0; };
+const r2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
+const f2 = n => r2(n).toFixed(2);
+const money = n => r2(n).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+const dmy = s => { if (!s) return ""; const [y,m,d] = s.split("-"); return d && m && y ? `${d}/${m}/${y}` : s; };
+const today = () => { const d = new Date(), p = n => String(n).padStart(2,"0"); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`; };
+function store(k, v){ try{ if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); }catch(e){ return null; } }
+
+/* ---------------- state ---------------- */
+const DEFAULTS = {reqEntity:"إدارة التشغيل والصيانة", supplyPlace:"كلية الأمير سلطان", rcEntity:"كلية الأمير سلطان",
+  mgr1:"المالية", mgr2:"المشتريات", vatWord:"ضريبة", optStock:false, optUnit:false};
+let settings = Object.assign({}, DEFAULTS, store("invforms2.settings") || {});
+const EXAMPLE = {
+  meta:{supplierAr:"شركة جلف غيت بيزنس بروجكتس", invoiceNo:"INV-00015", invoiceDate:"2026-06-08", formDate:"2026-06-08", reqNo:"", deduct:"", docNo:"", msdNo:""},
+  items:[
+    {code:"600-001", desc:"FERON R502 ALGROVRIN", unit:"Pcs", qty:1, price:595, vat:89.25, total:684.25},
+    {code:"600-002", desc:"FILTER DRIER 053F", unit:"Pcs", qty:2, price:45, vat:13.5, total:103.5}],
+  invoiceTotal:787.75, isExample:true};
+let state = JSON.parse(JSON.stringify(EXAMPLE));
+const lineTotal = it => (it.total === "" || it.total == null) ? r2(num(it.qty)*num(it.price) + num(it.vat)) : num(it.total);
+
+/* ---------------- inputs ---------------- */
+const META = ["supplierAr","invoiceNo","invoiceDate","formDate","reqNo","deduct","docNo","msdNo"];
+const SET = ["reqEntity","supplyPlace","rcEntity","mgr1","mgr2","vatWord"];
+function fillInputs(){
+  META.forEach(k => $("m_"+k).value = state.meta[k] ?? "");
+  SET.forEach(k => $("s_"+k).value = settings[k] ?? "");
+  $("o_stock").checked = !!settings.optStock; $("o_unit").checked = !!settings.optUnit;
+  $("exampleBadge").hidden = !state.isExample;
+}
+META.forEach(k => $("m_"+k).addEventListener("input", e => {
+  if (k === "invoiceDate" && (!state.meta.formDate || state.meta.formDate === state.meta.invoiceDate)) { state.meta.formDate = e.target.value; $("m_formDate").value = e.target.value; }
+  state.meta[k] = e.target.value; touched(); }));
+SET.forEach(k => $("s_"+k).addEventListener("input", e => { settings[k] = e.target.value; store("invforms2.settings", settings); schedule(); }));
+$("o_stock").addEventListener("change", e => { settings.optStock = e.target.checked; store("invforms2.settings", settings); schedule(); });
+$("o_unit").addEventListener("change", e => { settings.optUnit = e.target.checked; store("invforms2.settings", settings); schedule(); });
+function touched(){ if (state.isExample){ state.isExample = false; $("exampleBadge").hidden = true; } schedule(); }
+
+function renderItems(){
+  const body = $("itemsBody"); body.replaceChildren();
+  state.items.forEach((it, i) => {
+    const inp = (key, type, cls) => {
+      const el = h("input", {type: type || "text", id:`it_${i}_${key}`, "aria-label": key, step: type === "number" ? "any" : null});
+      el.value = it[key] ?? "";
+      el.addEventListener("input", () => {
+        it[key] = el.value;
+        if (key === "qty" || key === "price"){ // keep VAT rate, recompute VAT and total
+          const base = r2(num(it.qty)*num(it.price)); const rate = it._rate ?? 0.15;
+          it.vat = r2(base*rate); it.total = r2(base + it.vat);
+          $(`it_${i}_vat`).value = f2(it.vat); $(`it_${i}_total`).value = f2(it.total);
+        } else if (key === "vat"){ it.total = r2(num(it.qty)*num(it.price) + num(it.vat)); $(`it_${i}_total`).value = f2(it.total); }
+        touched(); updateTotals(); });
+      return h("td", {class: cls || null}, el);
+    };
+    body.append(h("tr", null, h("td", {class:"idx"}, i+1),
+      inp("code","text","num"), inp("desc"), inp("unit","text","num"), inp("qty","number","num"), inp("price","number","num"),
+      inp("vat","number","num"), inp("total","number","num"),
+      h("td", {class:"del"}, h("button", {type:"button", "aria-label":"حذف الصنف", onclick: () => { state.items.splice(i,1); touched(); renderItems(); }}, "×"))));
+  });
+  updateTotals();
+}
+function updateTotals(){
+  const sub = r2(state.items.reduce((a,it)=>a + num(it.qty)*num(it.price), 0));
+  const vat = r2(state.items.reduce((a,it)=>a + num(it.vat), 0));
+  const tot = r2(state.items.reduce((a,it)=>a + lineTotal(it), 0));
+  const pages = Math.max(1, Math.ceil(state.items.length / 8));
+  $("totals").replaceChildren(...[
+    h("div", null, h("span", null, "قبل الضريبة"), money(sub)),
+    h("div", null, h("span", null, "الضريبة"), money(vat)),
+    h("div", null, h("span", null, "الإجمالي"), h("b", null, money(tot) + " ريال")),
+    pages > 1 ? h("div", null, h("span", null, "عدد النماذج"), `${pages} من كل نوع`) : null].filter(Boolean));
+  const chk = $("check"); const inv = num(state.invoiceTotal);
+  if (inv > 0){
+    const diff = r2(inv - tot); chk.hidden = false;
+    if (Math.abs(diff) <= 0.05){ chk.className = "status ok"; chk.textContent = `مجموع الأصناف يطابق إجمالي الفاتورة (${money(inv)} ريال).`; }
+    else { chk.className = "status warn"; chk.textContent = `تنبيه: إجمالي الفاتورة ${money(inv)} ريال، ومجموع الأصناف ${money(tot)} ريال (فرق ${money(diff)}). راجع الكميات والأسعار قبل الطباعة.`; }
+  } else chk.hidden = true;
+}
+$("addRow").addEventListener("click", () => { state.items.push({code:"", desc:"", unit:"", qty:1, price:0, vat:0, total:0}); touched(); renderItems(); });
+$("clearBtn").addEventListener("click", () => {
+  state = {meta:{supplierAr:"", invoiceNo:"", invoiceDate:today(), formDate:today(), reqNo:"", deduct:"", docNo:"", msdNo:""},
+    items:[{code:"", desc:"", unit:"", qty:1, price:0, vat:0, total:0}], invoiceTotal:null, isExample:false};
+  fillInputs(); renderItems(); schedule();
+});
+
+/* ---------------- form geometry (points on the original page, before its 270° rotation) ----------------
+   On the printed sheet: page y grows to the LEFT, page x grows UP. A box is [x1,x2,y1,y2]. */
+const PR = {
+  rows:[[365,396],[330,361],[294,325],[259,290],[222,253],[187,218],[151,182],[116,147]],
+  cols:{stock:[33,117], desc:[122,332], unit:[336,384], qty:[388,435], est:[438,485], total:[489,559], remarks:[652,811]},
+  topDate:[554,575,660,758], reqNo:[489,511,681,810], date:[463,483,680,809], deduct:[491,511,458,623],
+  reqEntity:[491,510,78,394], supplyPlace:[464,485,77,393], sum:[96,113,487,560], commit:[83,98,105,141],
+  mgr1:[101,116,52,102], mgr2:[62,80,116,168]
+};
+const RC = {
+  rows:[[397,431],[357,391],[314,348],[274,308],[235,268],[194,228],[154,188],[112,147]],
+  cols:{stock:[64,147], desc:[152,400], unit:[405,459], qty:[464,518], upH:[521,535], up:[537,578], tpH:[579,593], tp:[597,663], notes:[667,821]},
+  msd:[565,587,679,768], date:[544,562,679,814], supplier:[497,514,60,396], entity:[478,495,61,397],
+  docNo:[477,494,466,607], docDate:[477,494,648,799], total:[84,100,597,643]
+};
+const NUM = {font:"'Source Sans 3', Arial, sans-serif", weight:400};
+const TXT = {font:"Tinos, 'Noto Naskh Arabic', 'Times New Roman', serif", weight:400};
+const AR  = {font:"'Noto Naskh Arabic', Tinos, serif", weight:400};
+
+const SCALE = 8; // canvas pixels per point
+const hasArabic = s => /[؀-ۿ]/.test(s);
+function textImage(text, size, face, maxW){
+  const cv = document.createElement("canvas"); const ctx = cv.getContext("2d");
+  const fam = hasArabic(text) && face === TXT ? AR : face;
+  const set = s => { ctx.font = `${fam.weight} ${s*SCALE}px ${fam.font}`; ctx.direction = hasArabic(text) ? "rtl" : "ltr"; };
+  let s = size; set(s);
+  let lines = [text];
+  while (ctx.measureText(text).width / SCALE > maxW && s > 7.5){ s -= 0.5; set(s); }
+  if (ctx.measureText(text).width / SCALE > maxW){ // two lines
+    const words = text.split(/\s+/); let best = null;
+    for (let k = 1; k < words.length; k++){ const a = words.slice(0,k).join(" "), b = words.slice(k).join(" ");
+      const w = Math.max(ctx.measureText(a).width, ctx.measureText(b).width); if (!best || w < best.w) best = {w, l:[a,b]}; }
+    if (best) lines = best.l;
+  }
+  const lh = s * 1.25, wPt = Math.max(...lines.map(l => ctx.measureText(l).width)) / SCALE + 1, hPt = lh * lines.length;
+  cv.width = Math.ceil(wPt*SCALE); cv.height = Math.ceil(hPt*SCALE); set(s);
+  ctx.fillStyle = "#000"; ctx.textBaseline = "middle";
+  const rtl = hasArabic(text);
+  ctx.textAlign = rtl ? "right" : "left";
+  lines.forEach((l, i) => ctx.fillText(l, rtl ? cv.width : 0, (i + 0.5) * lh * SCALE));
+  return {canvas: cv, w: wPt, h: hPt};
+}
+async function putText(doc, page, box, text, opt){
+  text = String(text ?? "").trim(); if (!text) return;
+  const [x1,x2,y1,y2] = box; const pad = opt.pad ?? 2.5;
+  const ti = textImage(text, opt.size, opt.face, (y2 - y1) - 2*pad);
+  const png = await doc.embedPng(ti.canvas.toDataURL("image/png"));
+  const x = x1 + ((x2 - x1) - ti.h) / 2;
+  const align = opt.align || (hasArabic(text) ? "right" : "left");
+  const yTop = align === "right" ? y1 + pad + ti.w : align === "center" ? (y1 + y2)/2 + ti.w/2 : y2 - pad;
+  page.drawImage(png, {x, y: yTop, width: ti.w, height: ti.h, rotate: PDFLib.degrees(-90)});
+}
+
+/* ---------------- building the PDFs ---------------- */
+const blanks = {};
+async function blank(name){
+  if (!blanks[name]) throw {code:"no_forms"};
+  return blanks[name];
+}
+async function filledPage(kind, chunk){
+  const {PDFDocument} = PDFLib;
+  const src = await PDFDocument.load(await blank(kind === "PR" ? "purchase-request-blank" : "receipt-minutes-blank"));
+  const form = src.getForm(); try{ form.deleteXFA(); }catch(e){}
+  form.getFields().filter(f => /PrintButton/i.test(f.getName())).forEach(f => form.removeField(f));
+  form.flatten({updateFieldAppearances:false});
+  const page = src.getPage(0); const m = state.meta;
+  const sumT = r2(chunk.reduce((a,it)=>a + lineTotal(it), 0));
+  const note = it => num(it.vat) > 0 ? `${settings.vatWord} ${f2(num(it.vat))}`.trim() : "";
+  if (kind === "PR"){
+    const G = PR, N10 = {size:10, face:NUM, align:"center"}, C10 = N10;
+    await putText(src, page, G.topDate, dmy(m.formDate), N10);
+    await putText(src, page, G.date, dmy(m.formDate), N10);
+    await putText(src, page, G.reqNo, m.reqNo, N10);
+    await putText(src, page, G.deduct, m.deduct, {size:9, face:TXT});
+    await putText(src, page, G.reqEntity, settings.reqEntity, {size:8, face:AR});
+    await putText(src, page, G.supplyPlace, settings.supplyPlace, {size:8, face:AR});
+    await putText(src, page, G.mgr1, settings.mgr1, {size:8, face:AR, align:"center"});
+    await putText(src, page, G.mgr2, settings.mgr2, {size:8, face:AR, align:"center"});
+    await putText(src, page, G.sum, f2(sumT), N10);
+    await putText(src, page, G.commit, f2(sumT), N10);
+    for (let i = 0; i < chunk.length; i++){
+      const it = chunk[i], row = G.rows[i], box = c => [row[0], row[1], ...G.cols[c]];
+      if (settings.optStock) await putText(src, page, box("stock"), it.code, {size:10, face:NUM, align:"center"});
+      await putText(src, page, box("desc"), it.desc, {size:10, face:TXT, align:"right", pad:4});
+      if (settings.optUnit) await putText(src, page, box("unit"), it.unit, {size:10, face:TXT, align:"center"});
+      await putText(src, page, box("qty"), f2(num(it.qty)), C10);
+      await putText(src, page, box("est"), f2(num(it.price)), C10);
+      await putText(src, page, box("total"), f2(lineTotal(it)), C10);
+      await putText(src, page, box("remarks"), note(it), {size:8, face:AR, align:"right", pad:4});
+    }
+  } else {
+    const G = RC, N12 = {size:12, face:NUM, align:"center"}, N10 = {size:10, face:NUM, align:"center"}, C12 = N12;
+    const split = v => { const t = Math.round(r2(v)*100); return [String(Math.floor(t/100)), t % 100 ? String(t % 100).padStart(2,"0") : ""]; };
+    await putText(src, page, G.msd, m.msdNo, N12);
+    await putText(src, page, G.date, dmy(m.formDate), N12);
+    await putText(src, page, G.supplier, m.supplierAr, {size:9, face:AR});
+    await putText(src, page, G.entity, settings.rcEntity, {size:8, face:AR});
+    await putText(src, page, G.docNo, m.docNo, N10);
+    await putText(src, page, G.docDate, dmy(m.invoiceDate), N10);
+    await putText(src, page, G.total, f2(sumT), {size:13, face:{font:NUM.font, weight:700}, align:"center"});
+    for (let i = 0; i < chunk.length; i++){
+      const it = chunk[i], row = G.rows[i], box = c => [row[0], row[1], ...G.cols[c]];
+      const [upR, upH] = split(num(it.price)), [tpR, tpH] = split(lineTotal(it));
+      if (settings.optStock) await putText(src, page, box("stock"), it.code, {size:10, face:NUM, align:"center"});
+      await putText(src, page, box("desc"), it.desc, {size:10, face:TXT, align:"right", pad:4});
+      if (settings.optUnit) await putText(src, page, box("unit"), it.unit, {size:10, face:TXT, align:"center"});
+      await putText(src, page, box("qty"), f2(num(it.qty)), C12);
+      await putText(src, page, box("up"), upR, C12);
+      await putText(src, page, box("upH"), upH, {size:9, face:NUM, pad:0.5, align:"center"});
+      await putText(src, page, box("tp"), tpR, C12);
+      await putText(src, page, box("tpH"), tpH, {size:9, face:NUM, pad:0.5, align:"center"});
+      await putText(src, page, box("notes"), note(it), {size:8, face:AR, align:"right", pad:4});
+    }
+  }
+  return src;
+}
+async function buildPdf(kinds){
+  const {PDFDocument, degrees} = PDFLib;
+  const out = await PDFDocument.create();
+  const items = state.items.filter(it => String(it.desc||"").trim() || num(it.price));
+  const chunks = []; for (let i = 0; i < Math.max(items.length, 1); i += 8) chunks.push(items.slice(i, i + 8));
+  const A4W = 595.28, A4H = 841.89;
+  for (const kind of kinds) for (const chunk of chunks){
+    const src = await filledPage(kind, chunk);
+    const [emb] = await out.embedPdf(await src.save(), [0]);
+    const pg = out.addPage([A4W, A4H]); pg.setRotation(degrees(270));
+    const k = Math.min(A4W / emb.width, A4H / emb.height);
+    pg.drawPage(emb, {x:(A4W - emb.width*k)/2, y:(A4H - emb.height*k)/2, xScale:k, yScale:k});
+  }
+  out.setTitle(kinds.length > 1 ? "طلب شراء ومحضر استلام" : kinds[0] === "PR" ? "طلب شراء" : "محضر استلام");
+  return out.save();
+}
+
+/* ---------- the two blank forms, kept in this browser ---------- */
+const FORM_NAMES = {"purchase-request-blank":"طلب شراء", "receipt-minutes-blank":"محضر استلام"};
+function idb(){
+  return new Promise((res, rej) => { const r = indexedDB.open("invforms", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("blanks");
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+}
+async function idbAll(){
+  const db = await idb();
+  return new Promise((res, rej) => { const out = {}; const st = db.transaction("blanks").objectStore("blanks");
+    const c = st.openCursor(); c.onerror = () => rej(c.error);
+    c.onsuccess = () => { const cur = c.result; if (!cur) return res(out); out[cur.key] = cur.value; cur.continue(); }; });
+}
+async function idbPut(k, v){
+  const db = await idb();
+  return new Promise((res, rej) => { const tx = db.transaction("blanks", "readwrite");
+    tx.objectStore("blanks").put(v, k); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); });
+}
+const haveForms = () => Object.keys(FORM_NAMES).every(n => blanks[n]);
+function identify(names){ // which of the two forms a PDF is, from its own field names
+  if (names.some(n => /(?:^|\.)Desc0\d/.test(n))) return "receipt-minutes-blank";
+  if (names.some(n => /(?:^|\.)TextField1\[\d+\]/.test(n))) return "purchase-request-blank";
+  return null;
+}
+async function takeForms(list){
+  const st = $("formsStatus"); st.hidden = false; st.className = "status"; st.textContent = "جارٍ الفحص...";
+  const added = [];
+  try{
+    for (const f of [...list]){
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      let kind = null;
+      try{ const doc = await PDFLib.PDFDocument.load(bytes, {ignoreEncryption:true});
+        kind = identify(doc.getForm().getFields().map(x => x.getName())); }catch(e){ kind = null; }
+      if (!kind){ st.className = "status bad"; st.textContent = `«${f.name}» ليس أحد النموذجين. اختر ملفي النموذجين الأصليين.`; return; }
+      blanks[kind] = bytes; await idbPut(kind, bytes).catch(() => {}); added.push(FORM_NAMES[kind]);
+    }
+  }catch(e){ console.error(e); st.className = "status bad"; st.textContent = "تعذر قراءة الملف."; return; }
+  const missing = Object.keys(FORM_NAMES).filter(n => !blanks[n]).map(n => FORM_NAMES[n]);
+  if (missing.length){ st.className = "status warn"; st.textContent = `تم حفظ: ${added.join(" و")}. ينقص: ${missing.join(" و")}.`; }
+  else { st.className = "status ok"; st.textContent = "تم حفظ النموذجين في هذا المتصفح."; $("formsPanel").open = false; renderPreview(); }
+}
+
+/* ---------------- preview ---------------- */
+let current = "PR", timer = null, seq = 0;
+function schedule(){ clearTimeout(timer); timer = setTimeout(renderPreview, 450); }
+async function renderPreview(){
+  const my = ++seq; const pv = $("preview");
+  try{
+    await fontsReady;
+    const bytes = await buildPdf([current]);
+    if (my !== seq) return;
+    const pdf = await pdfjsLib.getDocument({data: bytes}).promise;
+    const cvs = [];
+    for (let p = 1; p <= pdf.numPages; p++){
+      const page = await pdf.getPage(p); const vp = page.getViewport({scale: 1.6});
+      const cv = document.createElement("canvas"); cv.width = vp.width; cv.height = vp.height;
+      await page.render({canvasContext: cv.getContext("2d"), viewport: vp}).promise; cvs.push(cv);
+    }
+    if (my === seq) pv.replaceChildren(...cvs);
+  }catch(e){
+    if (my !== seq) return;
+    if (e && e.code === "no_forms"){ pv.replaceChildren(h("p", {class:"hint"}, "اختر النموذجين الأصليين في الأعلى لتظهر المعاينة.")); return; }
+    console.error(e); pv.replaceChildren(h("p", {class:"hint"}, "تعذرت المعاينة. حدّث الصفحة وحاول مرة أخرى."));
+  }
+}
+function setTab(t){ current = t; $("tabPR").setAttribute("aria-selected", t === "PR"); $("tabRC").setAttribute("aria-selected", t === "RC"); renderPreview(); }
+$("tabPR").addEventListener("click", () => setTab("PR"));
+$("tabRC").addEventListener("click", () => setTab("RC"));
+
+/* ---------------- download ---------------- */
+let downloads = null;
+function fileBase(){ const n = (state.meta.invoiceNo || "").replace(/[\\/:*?"<>|\s]+/g, "-"); return n ? "-" + n : ""; }
+function fileName(kinds){ const base = kinds.length > 1 ? "purchase-request-and-receipt" : kinds[0] === "PR" ? "purchase-request" : "receipt-on-site"; const n = String(state.meta.invoiceNo || "").replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^-+|-+$/g, ""); return base + (n ? "-" + n : "") + ".pdf"; }
+async function download(kinds, btn){
+  const st = $("dlStatus"); st.hidden = false; st.className = "status"; st.textContent = "جارٍ تجهيز ملف PDF...";
+  btn.disabled = true;
+  let handle = null;
+  // asking for the file name first keeps the click gesture the picker needs
+  if (window.showSaveFilePicker){
+    try{ handle = await window.showSaveFilePicker({suggestedName: fileName(kinds),
+      types:[{description:"PDF", accept:{"application/pdf":[".pdf"]}}]}); }
+    catch(e){ if (e && e.name === "AbortError"){ st.className = "status"; st.textContent = "أُلغي الحفظ."; btn.disabled = false; return; } handle = null; }
+  }
+  try{
+    await fontsReady;
+    const bytes = await buildPdf(kinds);
+    const name = fileName(kinds);
+    if (handle){
+      const w = await handle.createWritable(); await w.write(bytes); await w.close();
+      st.className = "status ok"; st.textContent = "تم الحفظ: " + (handle.name || name);
+    } else {
+      const url = URL.createObjectURL(new Blob([bytes], {type:"application/pdf"}));
+      const a = document.createElement("a"); a.href = url; a.download = name;
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 20000);
+      st.className = "status ok";
+      st.textContent = "تم التنزيل: " + name;
+    }
+  }catch(e){
+    st.className = "status bad";
+    st.textContent = e && e.code === "cancelled" ? "أُلغي التنزيل."
+      : e && e.code === "no_forms" ? "اختر النموذجين الأصليين في الأعلى أولاً."
+      : "تعذر إنشاء الملف. حاول مرة أخرى.";
+    if (e && !e.code) console.error(e);
+  }finally{ btn.disabled = false; }
+}
+$("dlPR").addEventListener("click", e => download(["PR"], e.currentTarget));
+$("dlRC").addEventListener("click", e => download(["RC"], e.currentTarget));
+$("dlBoth").addEventListener("click", e => download(["PR","RC"], e.currentTarget));
+
+/* ---------------- invoice reading ---------------- */
+let images = [], sample = null, maxImages = 5;
+const KEY_K = "invforms2.key", MODEL_K = "invforms2.model", MODEL_DEFAULT = "claude-sonnet-5-5";
+const apiKey = () => String(store(KEY_K) || "").trim();
+async function blobToB64(b){
+  const buf = new Uint8Array(await b.arrayBuffer()); let s = "";
+  for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+async function shrink(b){ // the API caps an image at 5 MB; re-encode anything larger
+  if (b.size <= 3.6e6) return b;
+  const img = await createImageBitmap(b);
+  const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+  const cv = document.createElement("canvas"); cv.width = Math.round(img.width*k); cv.height = Math.round(img.height*k);
+  const ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0,0,cv.width,cv.height); ctx.drawImage(img, 0, 0, cv.width, cv.height);
+  return await new Promise(r => cv.toBlob(r, "image/jpeg", 0.85));
+}
+function parseJsonReply(text){
+  const fence = text.match(/```(?:json)?\s*([\s\S]*?)```/);
+  const body = fence ? fence[1] : text;
+  const a = body.indexOf("{"), z = body.lastIndexOf("}");
+  try{ return JSON.parse(a >= 0 && z > a ? body.slice(a, z + 1) : body); }catch(e){ throw {code:"invalid_json"}; }
+}
+async function apiRead(imgs, signal){
+  const key = apiKey(); if (!key) throw {code:"no_key"};
+  const content = [];
+  for (const b of imgs){ const img = await shrink(b);
+    content.push({type:"image", source:{type:"base64", media_type: img.type || "image/jpeg", data: await blobToB64(img)}}); }
+  content.push({type:"text", text: PROMPT});
+  let r;
+  try{
+    r = await fetch("https://api.anthropic.com/v1/messages", {method:"POST", signal,
+      headers:{"content-type":"application/json", "x-api-key":key, "anthropic-version":"2023-06-01",
+        "anthropic-dangerous-direct-browser-access":"true"},
+      body: JSON.stringify({model: String(store(MODEL_K) || MODEL_DEFAULT), max_tokens:4000, messages:[{role:"user", content}]})});
+  }catch(e){ if (e && e.name === "AbortError") throw {code:"cancelled"}; throw {code:"network"}; }
+  if (!r.ok){
+    const t = await r.text().catch(() => "");
+    throw {code: r.status === 401 || r.status === 403 ? "bad_key" : r.status === 429 ? "rate_limited" : r.status === 404 ? "bad_model" : "api_error", message: t.slice(0, 400)};
+  }
+  const d = await r.json();
+  return parseJsonReply((d.content || []).filter(c => c.type === "text").map(c => c.text).join(""));
+}
+async function pdfToImages(file){
+  const pdf = await pdfjsLib.getDocument({data: await file.arrayBuffer()}).promise; const out = [];
+  for (let p = 1; p <= Math.min(pdf.numPages, maxImages); p++){
+    const page = await pdf.getPage(p); const v1 = page.getViewport({scale:1});
+    const vp = page.getViewport({scale: Math.min(3, 1800 / Math.max(v1.width, v1.height))});
+    const cv = document.createElement("canvas"); cv.width = Math.ceil(vp.width); cv.height = Math.ceil(vp.height);
+    const ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0,0,cv.width,cv.height);
+    await page.render({canvasContext: ctx, viewport: vp}).promise;
+    out.push(await new Promise(r => cv.toBlob(r, "image/jpeg", 0.9)));
+  }
+  return {blobs: out, pages: pdf.numPages};
+}
+async function takeFiles(list){
+  const st = $("readStatus"), files = [...list]; if (!files.length) return;
+  st.hidden = false; st.className = "status"; st.textContent = "جارٍ تجهيز الملفات...";
+  images = []; let skipped = 0;
+  try{
+    for (const f of files){
+      if (f.type === "application/pdf" || /\.pdf$/i.test(f.name)){ const {blobs, pages} = await pdfToImages(f); images.push(...blobs); if (pages > maxImages) skipped += pages - maxImages; }
+      else if (/^image\//.test(f.type)) images.push(f);
+    }
+  }catch(e){ console.error(e); st.className = "status bad"; st.textContent = "تعذر فتح الملف. جرّب صورة واضحة للفاتورة (JPG أو PNG)."; return; }
+  if (images.length > maxImages){ skipped += images.length - maxImages; images = images.slice(0, maxImages); }
+  $("thumbs").replaceChildren(...images.map(b => h("img", {src: URL.createObjectURL(b), alt:"صفحة من الفاتورة"})));
+  $("readBtn").disabled = !images.length || !canRead;
+  const canRead = sample || apiKey();
+  st.textContent = images.length ? `جاهز: ${images.length} صفحة.` + (skipped ? ` تم تجاهل ${skipped} صفحة، فالحد ${maxImages} صفحات في المرة.` : "") + (canRead ? " اضغط «اقرأ الفاتورة»." : " أضف مفتاح API لقراءتها آلياً، أو أدخل البيانات يدوياً.") : "لم أجد صورة أو PDF في الملفات المختارة.";
+}
+const drop = $("drop"), fileIn = $("file");
+drop.addEventListener("click", () => fileIn.click());
+drop.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); fileIn.click(); } });
+fileIn.addEventListener("change", () => { takeFiles(fileIn.files); fileIn.value = ""; });
+["dragenter","dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => takeFiles(e.dataTransfer.files));
+document.addEventListener("paste", e => { const fs = [...(e.clipboardData?.files || [])]; if (fs.length) takeFiles(fs); });
+
+const PROMPT = `الصور المرفقة صفحات فاتورة مورد واحدة (فاتورة ضريبية سعودية غالباً، بالعربية أو الإنجليزية أو كليهما).
+استخرج بياناتها كما هي مكتوبة بالضبط، ولا تخمّن قيمة غير موجودة: ضع null بدلاً منها.
+
+أعد JSON فقط بهذا الشكل:
+{"supplier_name_ar": string|null, "supplier_name_en": string|null, "invoice_number": string|null, "invoice_date": "YYYY-MM-DD"|null,
+ "items": [{"code": string|null, "description": string, "unit": string|null, "quantity": number, "unit_price": number, "vat_amount": number|null, "line_total": number|null}],
+ "vat_rate": number|null, "total": number|null}
+
+قواعد:
+- المورد هو البائع الذي أصدر الفاتورة وليس العميل. supplier_name_ar اسمه بالعربية كما هو مطبوع في الفاتورة؛ وإن لم يكن مطبوعاً بالعربية فاكتب اسمه الإنجليزي بحروف عربية.
+- code رقم الصنف أو رمزه (Item Code). description وصف الصنف كما هو مكتوب بلغته الأصلية.
+- unit_price سعر الوحدة قبل الضريبة. vat_amount ضريبة السطر. line_total إجمالي السطر شامل الضريبة كما في الفاتورة.
+- إذا عرضت الفاتورة السعر شاملاً الضريبة فقط فاقسمه على (1 + نسبة الضريبة).
+- التاريخ بصيغة YYYY-MM-DD؛ في الفواتير السعودية التاريخ 08-06-2026 يعني 8 يونيو 2026 (يوم-شهر-سنة). وإذا كان هجرياً فحوّله إلى ميلادي.
+- vat_rate نسبة مئوية (15 وليس 0.15). total المبلغ النهائي المستحق شامل الضريبة.
+- الأرقام أرقام JSON بدون فواصل آلاف أو رموز عملة.`;
+
+let ctl = null;
+$("stopBtn").addEventListener("click", () => ctl && ctl.abort());
+$("readBtn").addEventListener("click", async () => {
+  if (!(sample || apiKey()) || !images.length) return;
+  const st = $("readStatus"), rb = $("readBtn"), sb = $("stopBtn");
+  ctl = new AbortController(); rb.disabled = true; sb.hidden = false;
+  st.hidden = false; st.className = "status"; st.textContent = "Claude يقرأ الفاتورة... قد يستغرق ذلك حتى دقيقة.";
+  try{
+    const d = sample ? await sample.json(PROMPT, {images, signal: ctl.signal}) : await apiRead(images, ctl.signal);
+    if (!d || !Array.isArray(d.items) || !d.items.length) throw {code:"invalid_json"};
+    let rate = num(d.vat_rate); if (rate > 0 && rate <= 1) rate *= 100; rate = rate ? rate/100 : 0.15;
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(d.invoice_date || "") ? d.invoice_date : today();
+    state = {meta:{supplierAr: d.supplier_name_ar || d.supplier_name_en || "", invoiceNo: d.invoice_number || "", invoiceDate: date, formDate: date,
+        reqNo:"", deduct:"", docNo:"", msdNo:""},
+      items: d.items.map(x => {
+        const qty = num(x.quantity) || 0, price = num(x.unit_price), base = r2(qty*price);
+        const vat = x.vat_amount != null && isFinite(num(x.vat_amount)) ? r2(num(x.vat_amount)) : r2(base*rate);
+        const total = x.line_total != null && num(x.line_total) > 0 ? r2(num(x.line_total)) : r2(base + vat);
+        return {code: x.code || "", desc: String(x.description || ""), unit: x.unit || "", qty, price, vat, total, _rate: rate};
+      }),
+      invoiceTotal: num(d.total) || null, isExample:false};
+    fillInputs(); renderItems(); schedule();
+    st.className = "status ok";
+    st.textContent = `تمت القراءة: ${state.items.length} صنف` + (state.items.length > 8 ? ` (ستُقسم على ${Math.ceil(state.items.length/8)} نماذج)` : "") + ". راجع البيانات في الخطوة 2، فالقراءة الآلية قد تخطئ في رقم.";
+  }catch(e){
+    const code = e && e.code;
+    st.className = code === "cancelled" ? "status" : "status bad";
+    st.textContent = {
+      cancelled:"أوقفت القراءة.",
+      not_granted:"لم يُسمح للصفحة باستخدام Claude. يمكنك إدخال البيانات يدوياً في الخطوة 2.",
+      sampling_disabled:"Claude غير متاح لهذا الحساب. أدخل البيانات يدوياً في الخطوة 2.",
+      rate_limited:"وصلت إلى حد الاستخدام مؤقتاً. حاول بعد قليل.",
+      image_rejected:"الصورة غير مقبولة (نوع أو حجم). جرّب صورة JPG أو PNG أصغر.",
+      invalid_json:"لم أستطع فهم رد القراءة. اضغط «اقرأ الفاتورة» مرة أخرى، أو استخدم صورة أوضح.",
+      refused:"تعذرت قراءة هذه الصورة. جرّب صورة أوضح للفاتورة.",
+      session_expired:"انتهت الجلسة. سجّل الدخول مرة أخرى.",
+      no_key:"أضف مفتاح API في قسم «القراءة الآلية» أسفل هذا القسم، أو أدخل البيانات يدوياً.",
+      bad_key:"المفتاح غير صحيح أو منتهي. راجعه في قسم «القراءة الآلية».",
+      bad_model:"اسم النموذج غير معروف. غيّره في قسم «القراءة الآلية».",
+      network:"تعذر الاتصال بالإنترنت. القراءة الآلية تحتاج اتصالاً، أما تعبئة النماذج فتعمل بدونه.",
+      api_error:"رفض الخادم الطلب. التفاصيل في سجل المتصفح (F12).",
+    }[code] || "حدث خطأ أثناء القراءة. حاول مرة أخرى.";
+    if (code === "api_error" && e.message) console.error(e.message);
+    if (!code) console.error(e);
+  }finally{ rb.disabled = !images.length || !(sample || apiKey()); sb.hidden = true; }
+});
+
+/* ---------------- boot ---------------- */
+const fontsReady = (async () => {
+  if (!document.fonts) return;
+  await Promise.all(["400 20px 'Source Sans 3'", "700 20px 'Source Sans 3'", "400 20px Tinos", "400 20px 'Noto Naskh Arabic'"]
+    .map(f => document.fonts.load(f, f.includes("Naskh") ? "ضريبة" : "A1").catch(() => null)));
+  await document.fonts.ready;
+})();
+try{ pdfjsLib.GlobalWorkerOptions.workerSrc = WORKER; }catch(e){}
+fillInputs(); renderItems();
+$("formsFile").addEventListener("change", e => { takeForms(e.target.files); e.target.value = ""; });
+idbAll().then(saved => { Object.assign(blanks, saved); }).catch(() => {}).then(() => {
+  const panel = $("formsPanel"), ready = haveForms();
+  panel.open = !ready;
+  panel.querySelector("summary b").textContent = ready ? "النموذجان الأصليان (محفوظان)" : "ابدأ هنا: النموذجان الأصليان";
+  renderPreview();
+});
+(async () => {
+  try{
+    const c = window.claude;
+    downloads = c ? await c.use("downloads") : null;
+    sample = c ? await c.use("sample") : null;
+    if (sample){ const lim = await sample.limits().catch(() => null);
+      if (!lim || !lim.images) sample = null; else maxImages = Math.max(1, Math.min(lim.images.maxCount || 5, 10)); }
+  }catch(e){ sample = null; }
+  $("keyBox").hidden = !!sample;
+  $("k_key").value = apiKey(); $("k_model").value = String(store(MODEL_K) || "");
+  $("k_key").addEventListener("input", e => { store(KEY_K, e.target.value.trim()); $("readBtn").disabled = !images.length || !(sample || apiKey()); });
+  $("k_model").addEventListener("input", e => store(MODEL_K, e.target.value.trim()));
+  $("aiState").textContent = sample ? "القراءة تتم بحسابك في Claude، بدون مفتاح API"
+    : apiKey() ? "القراءة الآلية جاهزة" : "أضف مفتاح API للقراءة الآلية، أو أدخل البيانات يدوياً";
+  $("readBtn").disabled = !images.length || !(sample || apiKey());
+})();
+window.__buildPdf = buildPdf;
+})();
+</script>
+
+</body>
+</html>
